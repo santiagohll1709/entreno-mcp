@@ -33,7 +33,7 @@ Necesitas: cuenta de [Cloudflare](https://dash.cloudflare.com/sign-up) (gratis),
 ### 1. Descarga e instala
 
 ```bash
-git clone https://github.com/<usuario>/entreno-mcp.git
+git clone https://github.com/santiagohll1709/entreno-mcp.git
 cd entreno-mcp
 npm install
 npx wrangler login
