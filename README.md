@@ -98,6 +98,11 @@ npx wrangler secret put INTERVALS_API_KEY        # intervals.icu → Settings �
 npx wrangler secret put GARMIN_PERSONAL_API_KEY  # tu API key personal de Garmin
 ```
 
+**Dónde sacar cada key:**
+
+- **intervals.icu:** [intervals.icu](https://intervals.icu) → Settings → Developer Settings → API Key.
+- **Garmin:** [connect.garmin.com/app/settings/subscription](https://connect.garmin.com/app/settings/subscription) → genera tu API key personal. Está en la sección de suscripción de Garmin Connect; si no te aparece, puede que tu cuenta necesite Garmin Connect+.
+
 ### 7. Despliega
 
 ```bash
