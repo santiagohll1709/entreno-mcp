@@ -1,0 +1,57 @@
+/**
+ * entreno-mcp: servidor MCP remoto y privado para intervals.icu y/o Garmin.
+ * Configuración de Wrangler: https://developers.cloudflare.com/workers/wrangler/configuration/
+ */
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "entreno-mcp",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-03-10",
+  "compatibility_flags": ["nodejs_compat"],
+  "vars": {
+    // La URL a la que se conectan los clientes MCP. Cada token queda atado a ella.
+    // Tras el primer deploy: https://entreno-mcp.<tu-subdominio>.workers.dev/mcp
+    "MCP_RESOURCE": "http://localhost:8788/mcp",
+    // IDs numéricos de GitHub autorizados, separados por coma (no nombres de usuario).
+    "ALLOWED_GITHUB_IDS": "",
+    // Hosts a los que un cliente puede pedir que se devuelva el código de autorización.
+    "ALLOWED_REDIRECT_HOSTS": "claude.ai,claude.com"
+  },
+  /**
+   * Secretos (nunca en este archivo ni en git):
+   *   npx wrangler secret put GITHUB_CLIENT_ID
+   *   npx wrangler secret put GITHUB_CLIENT_SECRET
+   *   npx wrangler secret put COOKIE_ENCRYPTION_KEY
+ * Módulos (opcionales: pon uno o los dos):
+ *   npx wrangler secret put INTERVALS_API_KEY        -> herramientas de intervals.icu
+ *   npx wrangler secret put GARMIN_PERSONAL_API_KEY  -> herramientas de Garmin
+   * En local van en .dev.vars (ignorado por git).
+   */
+  "kv_namespaces": [
+    {
+      "binding": "OAUTH_KV",
+      "id": "<ID-DE-TU-KV>"
+    }
+  ],
+  // 30 llamadas por minuto por usuario. Cuida también las keys de Garmin e intervals.
+  "ratelimits": [
+    {
+      "name": "RATE_LIMITER",
+      "namespace_id": "1001",
+      "simple": { "limit": 30, "period": 60 }
+    }
+  ],
+  "observability": {
+    "enabled": true
+  },
+  "dev": {
+    "port": 8788
+  },
+  "secrets": {
+    "required": [
+      "GITHUB_CLIENT_ID",
+      "GITHUB_CLIENT_SECRET",
+      "COOKIE_ENCRYPTION_KEY"
+    ]
+  }
+}
